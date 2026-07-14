@@ -1,0 +1,3 @@
+apis:
+  docs/a7_openapi.yaml:
+    alias: freshtech-web-api
