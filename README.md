@@ -4,7 +4,7 @@
 
 The project utilizes a Model-View-Controller (MVC) architectural pattern, enforces strict role-based access control (RBAC) via Laravel Policies, and encapsulates complex operations (such as checkout payments and stock management) inside database transaction blocks to ensure data integrity.
 
-> **Academic Context:** This project was developed in an academic environment at the Faculty of Engineering of the University of Porto (FEUP) for the **Web Databases and Applications** (*Bases de Dados e Aplicações Web* - LBAW) course. Developed in a team of 4 students. Portfolio author: Vasco Gonçalves.
+> **Academic Context:** This project was developed in an academic environment at the Faculty of Engineering of the University of Porto (FEUP) for the **Web Databases and Applications** (*Bases de Dados e Aplicações Web* - LBAW) course. Developed in a team of 4 students. Portfolio author: Catarina Bastos.
 
 ---
 
@@ -21,16 +21,19 @@ The project utilizes a Model-View-Controller (MVC) architectural pattern, enforc
 
 ## My Contributions & Key Features Developed
 
-I contributed to the project during the initial requirements analysis, database design, and key backend security/business logic systems:
+I contributed to the project during the initial requirements analysis, database schema design, and core backend features across product/stock administration, order status management, and product review systems:
 
-* **Mockups & Requirements Engineering:** Co-designed the initial user interface mockups, drafted the user stories, and mapped the database relations and business rules during the design phase.
-* **Role-Based Access Control (Policies):** Designed and implemented granular security policies using Laravel Policies to authorize user actions on resources. Key policies developed:
-  * [OrderPolicy](app/Policies/OrderPolicy.php) — Restricts order cancellations and invoice views to the owning buyer, while allowing administrators to manage all order statuses.
-  * [ReviewPolicy](app/Policies/ReviewPolicy.php) — Secures the product review cycle, ensuring only buyers who have placed orders can comment/rate products, and restricts review updates/deletions to the authoring buyer or an administrator.
-  * [BuyerPolicy](app/Policies/BuyerPolicy.php), [ReportPolicy](app/Policies/ReportPolicy.php), [PromotionPolicy](app/Policies/PromotionPolicy.php) — Controlled general access limits.
-* **Data Integrity & Concurrency Control (Database Transactions):** Implemented database transactions to guarantee atomic operations on complex checkout procedures:
-  * [CheckoutController@processCheckout](app/Http/Controllers/CheckoutController.php) — Wraps order placement, inventory decrementing, order status creation, real-time user notification logging, and buyer experience point updates inside a single secure database transaction block. Includes query locks (`DB::transaction`) during stock checks to prevent race conditions.
-* **MVC & Database Mapping:** Structured Eloquent Models (e.g. [Product](app/Models/Product.php), [Order](app/Models/Order.php), [Buyer](app/Models/Buyer.php)) with customized database relationships, eager loading parameters to avoid N+1 query overhead, and developed core controllers handling the catalog, profile configurations, and review forms.
+* **Mockups & Architecture Specifications:** Co-authored the initial user stories, domain entities, database relations, and business rules. Served as the primary Editor for the Architecture and Prototype Specification (*eap.md*) and contributor to the Database Schema (*ebd.md*) and Requirements Specification (*home.md*) on the project Wiki.
+* **Product Reviews & Rating Management (Module 03):** Implemented the end-to-end product review lifecycle:
+  * [ReviewPolicy](app/Policies/ReviewPolicy.php) — Secures review creation, editing, and deletion. Ensures only buyers with verified delivered purchases can review products.
+  * **Product Reviews & Edition** — Developed backend query handlers and Blade views for displaying customer ratings and reviews (US05), writing new reviews (US13), and updating existing reviews (US16).
+  * **Database Validation Triggers** — Configured PostgreSQL PL/pgSQL triggers (`review_only_delivered()`, `review_product()`, `assure_timestamp()`) to enforce business rules directly at the database layer.
+* **Catalog, Stock & Category Administration (Module 02):** Built administrative management tools:
+  * [Product & Stock Management](resources/views/pages/products/manage.blade.php) — Created administrative forms and controller endpoints allowing administrators to add new tech products, update product details, pricing, and images (US22), as well as manage stock inventory levels (US23).
+  * [Category Management](resources/views/pages/categories/manage.blade.php) — Implemented management workflows allowing administrators to create, edit, and organize product categories (US24).
+* **Order Status Management (Module 05):** Developed administrative order management:
+  * [OrderPolicy](app/Policies/OrderPolicy.php) — Restricts order cancellations and invoice views to the owning buyer, while enabling administrators to track and manage order fulfillment statuses (US26).
+  * [Order Status Tracking](resources/views/pages/orders/manage.blade.php) — Designed the administrative workflow to transition orders through their lifecycle (`cancelled`, `in distribution`, `delivered`), triggering automated notification alerts upon status updates.
 
 ---
 
@@ -74,10 +77,10 @@ The application combines a Laravel MVC architecture with a real-time notificatio
 
 ## Authors
 
-* **Vasco Gonçalves** (up202305513) — Portfolio Author
-* **Team Member 2** — Co-developer
-* **Team Member 3** — Co-developer
-* **Team Member 4** — Co-developer
+* **Catarina Bastos** (up202307631) — Portfolio Author
+* **João Júnior** — Co-developer
+* **Tiago Cunha** — Co-developer
+* **Vasco Gonçalves** — Co-developer
 
 ---
 
